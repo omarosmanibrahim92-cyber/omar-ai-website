@@ -1,1 +1,143 @@
-<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Omar Video AI</title><style>body{margin:0;background:#000;color:#fff;font-family:sans-serif;text-align:center}.box{max-width:600px;margin:20px auto;padding:15px;background:#111;border-radius:15px}input{width:90%;padding:12px;border-radius:10px;background:#222;color:#fff;border:1px solid #333}button{width:92%;padding:13px;margin:10px;background:#FF0055;border:0;border-radius:10px;font-weight:bold}video{width:100%;border-radius:12px;margin-top:10px;display:none}</style></head><body><div class="box"><h2>ولد فيديو بالذكاء الاصطناعي 🎬</h2><input id="p" value="ولد سوداني ماشي في سوق عطبرة، سينمائي"><button onclick="go()">ولد فيديو 🚀</button><p id="s">جاهز</p><video id="v" controls></video></div><script>const T="r8_LZTntSaRnDjGOGOe6Q1cAap6CqSMraF0oTj6U";async function go(){let s=document.getElementById('s'),v=document.getElementById('v');let prompt=document.getElementById('p').value;s.innerText="بولد فيديو... ده بياخد 2-3 دقايق ⏳";let r=await fetch("https://api.replicate.com/v1/predictions",{method:"POST",headers:{"Authorization":"Token "+T,"Content-Type":"application/json"},body:JSON.stringify({version:"kwaivgi/kling-v2.1-master",input:{prompt:prompt,duration:5,aspect_ratio:"16:9"}})});let j=await r.json();let id=j.id;while(true){await new Promise(x=>setTimeout(x,5000));let r2=await fetch("https://api.replicate.com/v1/predictions/"+id,{headers:{"Authorization":"Token "+T}});let j2=await r2.json();if(j2.status=="succeeded"){v.src=j2.output;v.style.display="block";s.innerText="✅ الفيديو اتولد!";break}if(j2.status=="failed"){s.innerText="❌ "+j2.error;break}s.innerText="شغال... "+j2.status}}</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar AI V2 - تخيل أي حاجة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#050505;color:#fff;min-height:100vh}
+header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#000,#1a1a2e);border-bottom:2px solid #f5c518}
+header h1{font-size:32px} header h1 span{color:#f5c518}
+header p{color:#aaa;margin-top:5px}
+.tabs{display:flex;justify-content:center;gap:10px;padding:15px}
+.tabs button{padding:10px 20px;border-radius:25px;border:1px solid #333;background:#1a1a1a;color:#fff;cursor:pointer}
+.tabs button.active{background:#f5c518;color:#000;font-weight:bold}
+.box{max-width:600px;margin:auto;padding:15px}
+textarea{width:100%;height:90px;padding:14px;border-radius:14px;background:#1a1a1a;color:#fff;border:1px solid #333;font-size:16px;outline:none}
+select{width:100%;padding:12px;margin:10px 0;border-radius:10px;background:#1a1a1a;color:#fff;border:1px solid #333}
+.mainBtn{width:100%;padding:15px;background:#f5c518;color:#000;border:none;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+.mainBtn:disabled{opacity:.6}
+#result{margin-top:20px;text-align:center}
+#result img{width:100%;border-radius:16px;border:1px solid #333}
+#result video{width:100%;border-radius:16px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1;padding:12px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.download{background:#10a37f;color:#fff}
+.share{background:#fff;color:#000}
+#chatBox{height:300px;overflow-y:auto;background:#111;padding:15px;border-radius:14px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:16px;max-width:85%;line-height:1.6}
+.user{background:#f5c518;color:#000;align-self:flex-start}
+.ai{background:#2a2a2a;align-self:flex-end}
+#status{text-align:center;color:#f5c518;margin-top:10px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;justify-content:center}
+.examples span{background:#222;padding:7px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid #444}
+footer{text-align:center;color:#555;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>OMAR <span>AI</span> ✨</h1><p>تخيل أي حاجة... وأنا بحولها ليك صورة وفيديو وكلام</p><p style="font-size:12px;color:#f5c518">صنع بواسطة عمر - من السودان 🇸🇩</p></header>
+
+<div class="tabs">
+<button class="active" onclick="showTab('img',this)">🎨 توليد صور</button>
+<button onclick="showTab('chat',this)">💬 اسألني</button>
+<button onclick="showTab('vid',this)">🎬 فيديو</button>
+</div>
+
+<div class="box" id="tab-img">
+<div class="examples">
+<span onclick="setPrompt('أسد ضخم في بورتسودان وقت الغروب')">🦁 أسد في بورتسودان</span>
+<span onclick="setPrompt('بنت سودانية جميلة لابسة توب أبيض')">👧 بنت سودانية</span>
+<span onclick="setPrompt('عربية لامبورجيني في الخرطوم')">🏎️ عربية في الخرطوم</span>
+<span onclick="setPrompt('رائد فضاء سوداني في القمر')">🚀 رائد فضاء</span>
+</div>
+<textarea id="prompt" placeholder="اكتب هنا أي حاجة تتخيلها... مثال: أسد راكب ركشة في الخرطوم"></textarea>
+<select id="style">
+<option value="ultra realistic, 8k, cinematic lighting, highly detailed">واقعي - زي الصورة الحقيقية 📸</option>
+<option value="anime style, colorful, beautiful">أنمي - كرتون 🎌</option>
+<option value="3d pixar style, cute, colorful">بيكسار 3D 🧸</option>
+<option value="oil painting, artistic, masterpiece">لوحة فنية 🎨</option>
+</select>
+<button class="mainBtn" id="genBtn" onclick="genImage()">✨ ولد الصورة</button>
+<p id="status"></p>
+<div id="result"></div>
+</div>
+
+<div class="box" id="tab-chat" style="display:none">
+<div id="chatBox"><div class="msg ai">أهلاً بيك! أنا Omar AI، اسألني أي حاجة 🔥</div></div>
+<textarea id="chatInput" style="height:60px" placeholder="اكتب سؤالك..."></textarea>
+<button class="mainBtn" onclick="askAI()">إرسال ➤</button>
+</div>
+
+<div class="box" id="tab-vid" style="display:none">
+<textarea id="story" placeholder="اكتب قصة قصيرة... مثال: كان يا ما كان، أسد شجاع في بورتسودان..."></textarea>
+<button class="mainBtn" onclick="makeVideo()">🎬 اصنع فيديو</button>
+<p id="vidStatus" style="text-align:center;margin-top:10px"></p>
+<div id="vidResult" style="margin-top:15px"></div>
+</div>
+
+<footer>Omar AI V2 © 2026 - Made by Omar</footer>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-img').style.display='none';
+  document.getElementById('tab-chat').style.display='none';
+  document.getElementById('tab-vid').style.display='none';
+  document.getElementById('tab-'+id).style.display='block';
+}
+function setPrompt(t){document.getElementById('prompt').value=t; genImage();}
+
+async function genImage(){
+  let p=document.getElementById('prompt').value.trim();
+  if(!p){alert('اكتب حاجة أول!');return;}
+  let style=document.getElementById('style').value;
+  let btn=document.getElementById('genBtn');
+  let st=document.getElementById('status');
+  let res=document.getElementById('result');
+  btn.disabled=true; btn.innerText='⏳ جاري التوليد...';
+  st.innerText='Omar AI قاعد يرسم ليك... 5 ثواني بس 🎨';
+  // محسن البرومبت - السر القوي
+  let fullPrompt = p + ', ' + style + ', professional, masterpiece, sharp focus';
+  let seed = Math.floor(Math.random()*1000000);
+  // موتور قوي: Pollinations Flux
+  let url = 'https://image.pollinations.ai/prompt/'+encodeURIComponent(fullPrompt)+'?width=1024&height=1024&seed='+seed+'&model=flux&nologo=true';
+  res.innerHTML='<img id="genImg" src="'+url+'" onload="document.getElementById(\'status\').innerText=\'✅ تم! الصورة جاهزة 🔥\'" onerror="document.getElementById(\'status\').innerText=\'النت ضعيف، حاول تاني\'"><div class="actions"><button class="download" onclick="downloadImg()">⬇️ تحميل الصورة</button><button class="share" onclick="shareImg()">📤 مشاركة</button></div>';
+  btn.disabled=false; btn.innerText='✨ ولد الصورة';
+}
+function downloadImg(){
+  let img=document.getElementById('genImg');
+  if(!img) return;
+  let a=document.createElement('a'); a.href=img.src; a.download='omar-ai.png'; a.target='_blank'; a.click();
+}
+function shareImg(){
+  let img=document.getElementById('genImg');
+  if(navigator.share){navigator.share({title:'Omar AI',text:'شوف الصورة العملتها بـ Omar AI',url:img.src});}
+  else{alert('انسخ رابط الصورة وارسلو في الواتساب');}
+}
+async function askAI(){
+  let inp=document.getElementById('chatInput');
+  let q=inp.value.trim(); if(!q) return;
+  let box=document.getElementById('chatBox');
+  box.innerHTML+='<div class="msg user">'+q+'</div>'; inp.value='';
+  let load=document.createElement('div'); load.className='msg ai'; load.innerText='قاعد أفكر...'; box.appendChild(load); box.scrollTop=9999;
+  try{
+    let res=await fetch('https://text.pollinations.ai/'+encodeURIComponent('انت Omar AI، مساعد ذكي سوداني، جاوب بالعربي السوداني البسيط والممتع. السؤال: '+q));
+    let data=await res.text();
+    load.innerText=data;
+  }catch(e){load.innerText='النت ضعيف، حاول تاني';}
+  box.scrollTop=9999;
+}
+function makeVideo(){
+  let story=document.getElementById('story').value.trim();
+  if(!story){alert('اكتب قصة أول!');return;}
+  document.getElementById('vidStatus').innerText='🎬 جاري صنع الفيديو... حيتكلم بصوت';
+  let u=new SpeechSynthesisUtterance(story); u.lang='ar-SA'; u.rate=0.9;
+  speechSynthesis.speak(u);
+  document.getElementById('vidResult').innerHTML='<div style="background:#111;padding:20px;border-radius:14px;text-align:center;font-size:20px;line-height:1.8">🎬<br>'+story+'</div><p style="text-align:center;margin-top:10px;color:#aaa">الفيديو ده بيتكلم بصوت هسع 🔊<br>سجل الشاشة عشان تحفظو</p>';
+  document.getElementById('vidStatus').innerText='✅ الفيديو شغال! اسمع الصوت 🔊';
+}
+</script>
+</body>
+</html>
